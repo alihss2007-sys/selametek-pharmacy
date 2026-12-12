@@ -1,0 +1,95 @@
+/* ===== الألوان والإعدادات العامة ===== */
+:root {
+  --ink: #12332e;     /* لون النص */
+  --green: #0b6e4f;   /* اللون الأساسي */
+  --deep: #08392c;    /* أخضر داكن للفوتر */
+  --paper: #f4f9f6;   /* خلفية الصفحة */
+  --line: #b9d4c9;    /* الحدود */
+  --amber: #f2b134;   /* لون التركيز عند التنقل بالكيبورد */
+  --error: #b00020;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.9;
+}
+img { max-width: 100%; height: auto; }   /* الصور متجاوبة */
+a { color: var(--green); }
+h1, h2 { line-height: 1.4; }
+:focus-visible { outline: 3px solid var(--amber); outline-offset: 2px; }
+
+/* ===== الهيدر والقائمة (موبايل أولاً) ===== */
+.site-header {
+  background: var(--green);
+  display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between;
+  padding: .5rem 1rem;
+}
+.brand { display: flex; align-items: center; gap: .6rem; color: #fff; text-decoration: none; font-weight: 700; font-size: 1.2rem; }
+.menu-btn { background: none; color: #fff; border: 1px solid #fff; border-radius: 6px; padding: .3rem .9rem; font: inherit; cursor: pointer; }
+.site-header nav { width: 100%; }
+.menu { list-style: none; margin: 0; padding: 0; display: none; flex-direction: column; }
+.menu.open { display: flex; }               /* تظهر عند الضغط على الزر */
+.menu a { display: block; padding: .5rem 0; color: #fff; text-decoration: none; }
+.menu a:hover { text-decoration: underline; }
+.menu a[aria-current="page"] { font-weight: 700; border-bottom: 3px solid #fff; }
+
+/* ===== المحتوى ===== */
+main { max-width: 1100px; margin: 0 auto; padding: 1rem; }
+.hero { display: grid; gap: 1rem; padding: 1rem 0 2rem; }
+.btn { display: inline-block; background: var(--green); color: #fff; border: 0; border-radius: 6px; padding: .6rem 1.4rem; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+.btn:hover { background: var(--deep); }
+
+/* لوحة بشكل ملصق الدواء: حدود منقطة وصفوف مفصولة */
+.label { background: #fff; border: 2px dashed var(--green); border-radius: 6px; padding: 1rem 1.2rem; font-style: normal; }
+.label h2 { margin-top: 0; }
+.label dl { margin: 0; }
+.label dl div { display: grid; gap: .1rem; padding: .7rem 0; border-top: 1px solid var(--line); }
+.label dt { font-weight: 700; color: var(--green); }
+.label dd { margin: 0; }
+
+.about-grid, .contact-grid { display: grid; gap: 1.5rem; }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+caption { text-align: right; padding: .4rem 0; font-weight: 700; }
+th, td { border: 1px solid var(--line); padding: .6rem; text-align: right; }
+thead th { background: var(--green); color: #fff; }
+tbody th { background: #e3f1ea; }
+
+/* ===== النموذج ===== */
+.field { margin-bottom: 1rem; }
+label { display: block; font-weight: 700; }
+input, textarea { width: 100%; padding: .6rem; border: 1px solid #5d756d; border-radius: 6px; font: inherit; background: #fff; }
+input.invalid, textarea.invalid { border-color: var(--error); border-width: 2px; }
+.error { display: block; min-height: 1.4em; color: var(--error); font-size: .9rem; }
+#form-status { font-weight: 700; }
+
+/* ===== الفوتر ===== */
+.site-footer { background: var(--deep); color: #fff; text-align: center; padding: 1rem; margin-top: 2rem; }
+.site-footer p { margin: .2rem 0; }
+.site-footer a { color: #fff; }
+
+/* ===== الشاشات الصغيرة جداً (360px) ===== */
+@media (max-width: 360px) {
+  .brand { font-size: 1rem; }
+  h1 { font-size: 1.5rem; }
+}
+
+/* ===== تابلت وما فوق ===== */
+@media (min-width: 768px) {
+  .menu-btn { display: none; }
+  .site-header nav { width: auto; }
+  .menu { display: flex; flex-direction: row; gap: 1.5rem; }
+  .hero, .about-grid, .contact-grid { grid-template-columns: 1fr 1fr; align-items: center; }
+  .label dl div { grid-template-columns: 200px 1fr; gap: 1rem; }
+}
+
+/* ===== سطح المكتب (1200px) ===== */
+@media (min-width: 1200px) {
+  .hero h1 { font-size: 2.4rem; }
+  main { padding: 2rem 1rem; }
+}
