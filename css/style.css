@@ -68,6 +68,10 @@ input.invalid, textarea.invalid { border-color: var(--error); border-width: 2px;
 .error { display: block; min-height: 1.4em; color: var(--error); font-size: .9rem; }
 #form-status { font-weight: 700; }
 
+/* ===== صفحة تسجيل الدخول ===== */
+.login-box { max-width: 420px; margin: 0 auto; }
+#login-status { font-weight: 700; }
+
 /* ===== الفوتر ===== */
 .site-footer { background: var(--deep); color: #fff; text-align: center; padding: 1rem; margin-top: 2rem; }
 .site-footer p { margin: .2rem 0; }
@@ -85,8 +89,13 @@ input.invalid, textarea.invalid { border-color: var(--error); border-width: 2px;
   .site-header nav { width: auto; }
   .menu { display: flex; flex-direction: row; gap: 1.5rem; }
   .hero, .about-grid, .contact-grid { grid-template-columns: 1fr 1fr; align-items: center; }
+
+
+  
   .label dl div { grid-template-columns: 200px 1fr; gap: 1rem; }
 }
+
+
 
 /* ===== سطح المكتب (1200px) ===== */
 @media (min-width: 1200px) {
