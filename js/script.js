@@ -48,3 +48,25 @@ if (form) {
 
   
 }
+
+
+// 3) تسجيل الدخول (تجريبي): نقارن مع اسم مستخدم ورمز مكتوبين بالكود
+const loginForm = document.getElementById('login-form');
+if (loginForm) {
+  const USER = 'admin';   // اسم المستخدم التجريبي
+  const PASS = '1234';    // الرمز التجريبي
+  loginForm.addEventListener('submit', event => {
+    event.preventDefault();                            // يمنع إعادة تحميل الصفحة
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+    const msg = document.getElementById('login-status');
+    if (username === '' || password === '') {
+      msg.textContent = 'اكتب اسم المستخدم والرمز.';
+    } else if (username === USER && password === PASS) {
+      msg.textContent = 'تم تسجيل الدخول. أهلاً ' + username + '!';
+      loginForm.reset();
+    } else {
+      msg.textContent = 'اسم المستخدم أو الرمز غير صحيح.';
+    }
+  });
+}
